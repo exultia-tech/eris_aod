@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sets ErisAodOS as the built-in system HOME shell replacing Trebuchet -->
+    <string name="config_defaultHomeComponent" translatable="false">com.erisaod.deck.os/com.erisaod.deck.MainActivity</string>
+    <bool name="config_showNavigationBar">false</bool>
+</resources>

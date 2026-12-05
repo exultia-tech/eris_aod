@@ -1,0 +1,13 @@
+service rumplestilzken_firstboot /system/bin/sh /system/bin/rumplestilzken_firstboot.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on boot
+    domainname global
+
+on property:sys.boot_completed=1
+    start rumplestilzken_firstboot

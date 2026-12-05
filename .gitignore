@@ -1,0 +1,29 @@
+# Build outputs & release binaries
+dist/
+*.apk
+*.aab
+*.zip
+*.img
+*.img.xz
+*.ko
+
+# Android / Gradle caches
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*~

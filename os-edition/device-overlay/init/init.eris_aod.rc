@@ -1,0 +1,22 @@
+# Init RC for Unihertz Titan Slim Cyberdeck OS Replacement
+# Provisions ConfigFS HID keyboard/mouse, disables Android 13 phantom process killer,
+# and ensures NetHunter & Flipper directories exist at boot.
+
+on boot
+    mkdir /config/usb_gadget/g1/functions/hid.gs0 0770 root shell
+    write /config/usb_gadget/g1/functions/hid.gs0/protocol 1
+    write /config/usb_gadget/g1/functions/hid.gs0/subclass 1
+    write /config/usb_gadget/g1/functions/hid.gs0/report_length 8
+
+    mkdir /config/usb_gadget/g1/functions/hid.gs1 0770 root shell
+    write /config/usb_gadget/g1/functions/hid.gs1/protocol 2
+    write /config/usb_gadget/g1/functions/hid.gs1/subclass 1
+    write /config/usb_gadget/g1/functions/hid.gs1/report_length 4
+
+    mkdir /config/usb_gadget/g1/functions/mass_storage.usb0/lun.0 0770 root shell
+
+on property:sys.boot_completed=1
+    chmod 0666 /dev/hidg0
+    chmod 0666 /dev/hidg1
+    chmod 0666 /dev/vhci
+    exec - root root -- /system/bin/sh -c "device_config set_sync_disabled_for_tests persistent; device_config put activity_manager max_phantom_processes 2147483647; settings put global settings_enable_monitor_phantom_procs false"

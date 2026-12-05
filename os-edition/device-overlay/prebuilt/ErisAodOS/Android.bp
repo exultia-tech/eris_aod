@@ -1,0 +1,14 @@
+android_app_import {
+    name: "ErisAodOS",
+    apk: "ErisAodOS.apk",
+    presigned: true,
+    privileged: true,
+    overrides: [
+        "TrebuchetQuickstep",
+        "Launcher3QuickStep",
+        "Launcher3",
+    ],
+    required: [
+        "privapp-permissions-com.erisaod.deck.os.xml",
+    ],
+}

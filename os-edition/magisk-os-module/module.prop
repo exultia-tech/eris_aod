@@ -1,0 +1,6 @@
+id=eris_aod_os
+name=ERIS_AOD // REV 1 — Unihertz Titan Slim OS
+version=REV1 (v1.0.0)
+versionCode=100
+author=ERIS_AOD
+description=Full OS Replacement shell for Unihertz Titan Slim (Gargoyle LineageOS 20): replaces Trebuchet with privileged ERIS_AOD OS shell, integrates Kali NetHunter + Flipper Zero bridge, MediaTek ConfigFS HID, 4.14.186 kernel module loader, switchable keylayouts, and all Gargoyle Titan Slim LTE/IMS/BT/keyboard fixes.

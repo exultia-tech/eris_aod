@@ -1,0 +1,6 @@
+source_boot=Z:\Antigravity\scratch\titan-slim-upgrade\ready-to-flash\boot.img
+header_version=2
+page_size=2048
+kernel_size=9977577
+decompressed_size=27762688
+banner=Linux version 4.14.186-gd5b54dace-dirty (nobody@android-build) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898
