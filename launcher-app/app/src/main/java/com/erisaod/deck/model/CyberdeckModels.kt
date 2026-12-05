@@ -5,10 +5,11 @@ import android.graphics.drawable.Drawable
 enum class DeckTab(val keyHint: String, val label: String) {
     DECK("1", "DECK"),
     KALI("2", "KALI"),
-    FLIPPER("3", "FLIPPER"),
-    BRIDGE("4", "BRIDGE"),
-    APPS("5", "APPS"),
-    OS("6", "OS")
+    FLIPPER("3", "FZ"),
+    RFID("4", "RFID"),
+    BRIDGE("5", "BRDG"),
+    APPS("6", "APPS"),
+    OS("7", "OS")
 }
 
 data class NetInterfaceInfo(

@@ -26,6 +26,8 @@ import com.erisaod.deck.model.UsbGadgetProfile
 import com.erisaod.deck.nethunter.HidMacroEngine
 import com.erisaod.deck.nethunter.NetHunterManager
 import com.erisaod.deck.oscontrol.OsSystemController
+import com.erisaod.deck.rfid.UhppoteManager
+import com.erisaod.deck.rfid.UhppoteState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,12 +45,13 @@ class CyberdeckViewModel(application: Application) : AndroidViewModel(applicatio
     private val telemetryMgr = SystemTelemetryManager(ctx)
     private val netHunterMgr = NetHunterManager(appRepo)
     val flipperMgr = FlipperManager(ctx, viewModelScope)
+    val uhppoteMgr = UhppoteManager(ctx, viewModelScope, flipperMgr)
     private val osController = OsSystemController()
 
     val availableTabs: List<DeckTab> = if (CyberdeckEdition.isOsEdition) {
-        listOf(DeckTab.DECK, DeckTab.KALI, DeckTab.FLIPPER, DeckTab.BRIDGE, DeckTab.APPS, DeckTab.OS)
+        listOf(DeckTab.DECK, DeckTab.KALI, DeckTab.FLIPPER, DeckTab.RFID, DeckTab.BRIDGE, DeckTab.APPS, DeckTab.OS)
     } else {
-        listOf(DeckTab.DECK, DeckTab.KALI, DeckTab.FLIPPER, DeckTab.BRIDGE, DeckTab.APPS)
+        listOf(DeckTab.DECK, DeckTab.KALI, DeckTab.FLIPPER, DeckTab.RFID, DeckTab.BRIDGE, DeckTab.APPS)
     }
 
     private val _activeTab = MutableStateFlow(DeckTab.DECK)
@@ -64,6 +67,7 @@ class CyberdeckViewModel(application: Application) : AndroidViewModel(applicatio
     val netHunter: StateFlow<NetHunterState> = _netHunter.asStateFlow()
 
     val flipper: StateFlow<FlipperState> = flipperMgr.state
+    val uhppote: StateFlow<UhppoteState> = uhppoteMgr.state
 
     private val _osState = MutableStateFlow(OsControlState())
     val osState: StateFlow<OsControlState> = _osState.asStateFlow()
@@ -432,6 +436,29 @@ class CyberdeckViewModel(application: Application) : AndroidViewModel(applicatio
         entries += CommandPaletteEntry("act_bridge", "Toggle Kali <-> Flipper TCP Bridge", "127.0.0.1:4242 flipperctl relay", "BRIDGE") {
             toggleFlipperBridge()
         }
+        entries += CommandPaletteEntry("act_rfid_scan", "ERIS_RFID: Scan UHPPOTE LAN", "Broadcast UDP/60000 controller discovery", "RFID") {
+            selectTab(DeckTab.RFID)
+            uhppoteMgr.discoverControllers()
+        }
+        entries += CommandPaletteEntry("act_rfid_sim", "ERIS_RFID: Toggle Virtual UT0311-L04", "Offline UHPPOTE controller simulator", "RFID") {
+            selectTab(DeckTab.RFID)
+            uhppoteMgr.toggleSimulatorMode(!uhppote.value.simulatorMode)
+        }
+        entries += CommandPaletteEntry("act_rfid_open1", "ERIS_RFID: Open Door 1", "Send UHPPOTE remote open door 1", "RFID") {
+            selectTab(DeckTab.RFID)
+            uhppoteMgr.openDoor(1)
+        }
+        entries += CommandPaletteEntry("act_rfid_fap", "ERIS_RFID: Launch uhppoted.fap", "Start Flipper 125kHz/Wiegand companion", "RFID") {
+            uhppoteMgr.launchUhppotedFapOnFlipper()
+        }
+        entries += CommandPaletteEntry("act_rfid_deploy", "ERIS_RFID: Deploy uhppoted.fap", "Push bundled .fap to Flipper /ext/apps/GPIO", "RFID") {
+            selectTab(DeckTab.RFID)
+            uhppoteMgr.deployUhppotedFapToFlipper()
+        }
+        entries += CommandPaletteEntry("act_rfid_relay", "ERIS_RFID: Toggle UHP1 USB Relay", "Relay Flipper Dual-CDC VCP1 -> UDP/60000", "RFID") {
+            selectTab(DeckTab.RFID)
+            uhppoteMgr.toggleUhp1Relay(_telemetry.value.primaryIp)
+        }
 
         // NetHunter presets
         NetHunterManager.TOOL_PRESETS.forEach { preset ->
@@ -478,8 +505,14 @@ class CyberdeckViewModel(application: Application) : AndroidViewModel(applicatio
         }.take(24)
     }
 
+    fun onNfcTagDetected(uid: ByteArray) {
+        uhppoteMgr.onNfcTagScanned(uid)
+        showBanner("NFC Tag captured -> ERIS_RFID (${uhppote.value.cardNumberInput})")
+    }
+
     override fun onCleared() {
         super.onCleared()
+        uhppoteMgr.cleanup()
         flipperMgr.cleanup()
     }
 }

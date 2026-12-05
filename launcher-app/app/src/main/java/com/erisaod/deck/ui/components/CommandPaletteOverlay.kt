@@ -122,6 +122,7 @@ fun CommandPaletteOverlay(
                     val badgeColor = when (item.badge) {
                         "KALI" -> CyberColors.KaliGreen
                         "FLIPPER" -> CyberColors.FlipperOrange
+                        "RFID" -> CyberColors.Amber
                         "BRIDGE" -> CyberColors.Violet
                         "OS" -> CyberColors.Crimson
                         else -> CyberColors.Cyan

@@ -12,3 +12,4 @@ set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
 set_perm "$MODPATH/service.sh" 0 0 0755
 set_perm "$MODPATH/system/bin/rumplestilzken_firstboot.sh" 0 2000 0755
 set_perm "$MODPATH/system/bin/flipperctl.py" 0 2000 0755
+set_perm "$MODPATH/system/bin/uhppote_bridge.py" 0 2000 0755

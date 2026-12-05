@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbManager
+import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
@@ -29,6 +30,7 @@ import com.erisaod.deck.ui.CyberdeckViewModel
 class MainActivity : ComponentActivity() {
 
     private val vm: CyberdeckViewModel by viewModels()
+    private var nfcAdapter: NfcAdapter? = null
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -36,12 +38,42 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        nfcAdapter = runCatching { NfcAdapter.getDefaultAdapter(this) }.getOrNull()
         requestRuntimePermissions()
         handleUsbIntent(intent)
 
         setContent {
             CyberdeckApp(vm)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val adapter = nfcAdapter ?: return
+        if (adapter.isEnabled) {
+            val flags = NfcAdapter.FLAG_READER_NFC_A or
+                NfcAdapter.FLAG_READER_NFC_B or
+                NfcAdapter.FLAG_READER_NFC_F or
+                NfcAdapter.FLAG_READER_NFC_V
+            runCatching {
+                adapter.enableReaderMode(
+                    this,
+                    { tag ->
+                        val uid = tag?.id
+                        if (uid != null && uid.isNotEmpty()) {
+                            runOnUiThread { vm.onNfcTagDetected(uid) }
+                        }
+                    },
+                    flags,
+                    null
+                )
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        runCatching { nfcAdapter?.disableReaderMode(this) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -127,7 +159,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // 7. Number keys 1..6 on DECK screen jump tabs immediately
+        // 7. Number keys 1..7 on DECK screen jump tabs immediately
         if (vm.activeTab.value == DeckTab.DECK && !vm.commandPaletteOpen.value) {
             val tabIdx = when (keyCode) {
                 KeyEvent.KEYCODE_1 -> 0
@@ -136,6 +168,7 @@ class MainActivity : ComponentActivity() {
                 KeyEvent.KEYCODE_4 -> 3
                 KeyEvent.KEYCODE_5 -> 4
                 KeyEvent.KEYCODE_6 -> 5
+                KeyEvent.KEYCODE_7 -> 6
                 else -> -1
             }
             if (tabIdx in vm.availableTabs.indices) {

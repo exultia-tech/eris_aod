@@ -21,11 +21,12 @@ PRODUCT_PACKAGES += \
 # Framework overlay setting ErisAodOS as default system HOME component
 DEVICE_PACKAGE_OVERLAYS += device/unihertz/eris_aod_slim/overlay
 
-# Embed privileged permissions, init services, fixed Titan Slim keylayouts, and flipperctl
+# Embed privileged permissions, init services, fixed Titan Slim keylayouts, flipperctl, and ERIS_RFID uhppote_bridge
 PRODUCT_COPY_FILES += \
     device/unihertz/eris_aod_slim/init/init.eris_aod.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.eris_aod.rc \
     device/unihertz/eris_aod_slim/prebuilt/privapp-permissions-com.erisaod.deck.os.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.erisaod.deck.os.xml \
-    device/unihertz/eris_aod_slim/prebuilt/flipperctl.py:$(TARGET_COPY_OUT_SYSTEM)/bin/flipperctl.py
+    device/unihertz/eris_aod_slim/prebuilt/flipperctl.py:$(TARGET_COPY_OUT_SYSTEM)/bin/flipperctl.py \
+    device/unihertz/eris_aod_slim/prebuilt/uhppote_bridge.py:$(TARGET_COPY_OUT_SYSTEM)/bin/uhppote_bridge.py
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.eris_aod.edition=os \

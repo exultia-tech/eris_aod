@@ -75,6 +75,7 @@ cp -f "$INIT_RC" "$SYSROOT/etc/init/init.eris_aod.rc"
 cp -f "$MAGISK_SRC/system/etc/init/rumplestilzken_firstboot.rc" "$SYSROOT/etc/init/rumplestilzken_firstboot.rc"
 cp -f "$MAGISK_SRC/system/bin/rumplestilzken_firstboot.sh" "$SYSROOT/bin/rumplestilzken_firstboot.sh"
 cp -f "$PROJ/flipper-bridge/flipperctl.py" "$SYSROOT/bin/flipperctl.py"
+cp -f "$PROJ/flipper-bridge/uhppote_bridge.py" "$SYSROOT/bin/uhppote_bridge.py"
 cp -f "$MAGISK_SRC/system/usr/keylayout/aw9523-key.kl" "$SYSROOT/usr/keylayout/aw9523-key.kl"
 cp -f "$MAGISK_SRC/system/usr/keylayout/mtk-kpd.kl" "$SYSROOT/usr/keylayout/mtk-kpd.kl"
 
@@ -83,13 +84,15 @@ chmod 0644 "$SYSROOT/etc/permissions/privapp-permissions-com.erisaod.deck.os.xml
            "$SYSROOT/etc/init/rumplestilzken_firstboot.rc" \
            "$SYSROOT/usr/keylayout/aw9523-key.kl" \
            "$SYSROOT/usr/keylayout/mtk-kpd.kl"
-chmod 0755 "$SYSROOT/bin/rumplestilzken_firstboot.sh" "$SYSROOT/bin/flipperctl.py"
+chmod 0755 "$SYSROOT/bin/rumplestilzken_firstboot.sh" "$SYSROOT/bin/flipperctl.py" "$SYSROOT/bin/uhppote_bridge.py"
 
-# Strip CRLF in shell/rc/kl files
+# Strip CRLF in shell/rc/kl/py files
 sed -i 's/\r$//' \
     "$SYSROOT/etc/init/init.eris_aod.rc" \
     "$SYSROOT/etc/init/rumplestilzken_firstboot.rc" \
     "$SYSROOT/bin/rumplestilzken_firstboot.sh" \
+    "$SYSROOT/bin/flipperctl.py" \
+    "$SYSROOT/bin/uhppote_bridge.py" \
     "$SYSROOT/usr/keylayout/aw9523-key.kl" \
     "$SYSROOT/usr/keylayout/mtk-kpd.kl"
 

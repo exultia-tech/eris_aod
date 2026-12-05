@@ -63,6 +63,12 @@ if [ -f /system/bin/flipperctl.py ]; then
     ln -sf /usr/local/bin/flipperctl.py /usr/local/bin/flipperctl
 fi
 
+if [ -f /system/bin/uhppote_bridge.py ]; then
+    cp -f /system/bin/uhppote_bridge.py /usr/local/bin/uhppote_bridge.py
+    chmod +x /usr/local/bin/uhppote_bridge.py
+    ln -sf /usr/local/bin/uhppote_bridge.py /usr/local/bin/uhppote-bridge
+fi
+
 echo "[4/4] Writing Titan Slim Cyberdeck tmux.conf..."
 cat << 'EOF' > /root/.tmux.conf
 set -g mouse on

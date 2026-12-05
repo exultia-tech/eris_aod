@@ -66,6 +66,14 @@ class NetHunterManager(private val apps: AppDiscoveryRepository) {
                 openInTerminal = false
             ),
             NetHunterToolPreset(
+                id = "uhppote_sim_cli",
+                name = "ERIS_RFID Simulator",
+                category = "RFID",
+                summary = "Run headless UT0311-L04 virtual controller on UDP/60000",
+                kaliCommand = "python3 /usr/local/bin/uhppote-bridge --standalone-sim --port-udp 60000",
+                openInTerminal = true
+            ),
+            NetHunterToolPreset(
                 id = "htop_sys",
                 name = "System Monitor (htop)",
                 category = "SYS",

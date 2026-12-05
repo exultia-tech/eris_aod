@@ -35,6 +35,7 @@ import com.erisaod.deck.ui.screens.DeckHomeScreen
 import com.erisaod.deck.ui.screens.FlipperScreen
 import com.erisaod.deck.ui.screens.NetHunterScreen
 import com.erisaod.deck.ui.screens.OsControlScreen
+import com.erisaod.deck.ui.screens.RfidAccessScreen
 import com.erisaod.deck.ui.theme.CyberColors
 import com.erisaod.deck.ui.theme.CyberdeckTheme
 
@@ -45,6 +46,7 @@ fun CyberdeckApp(vm: CyberdeckViewModel) {
     val apps by vm.apps.collectAsState()
     val netHunter by vm.netHunter.collectAsState()
     val flipper by vm.flipper.collectAsState()
+    val uhppote by vm.uhppote.collectAsState()
     val osState by vm.osState.collectAsState()
     val paletteOpen by vm.commandPaletteOpen.collectAsState()
     val paletteQuery by vm.commandQuery.collectAsState()
@@ -122,9 +124,10 @@ fun CyberdeckApp(vm: CyberdeckViewModel) {
                 // Active Workspace Body
                 Box(modifier = Modifier.weight(1f)) {
                     when (activeTab) {
-                        DeckTab.DECK -> DeckHomeScreen(vm, telemetry, netHunter, flipper, apps)
+                        DeckTab.DECK -> DeckHomeScreen(vm, telemetry, netHunter, flipper, uhppote, apps)
                         DeckTab.KALI -> NetHunterScreen(vm, netHunter)
                         DeckTab.FLIPPER -> FlipperScreen(vm, flipper)
+                        DeckTab.RFID -> RfidAccessScreen(vm, uhppote, telemetry, flipper)
                         DeckTab.BRIDGE -> BridgeScreen(vm, telemetry, flipper)
                         DeckTab.APPS -> AppDrawerScreen(vm, apps)
                         DeckTab.OS -> OsControlScreen(vm, osState)
@@ -137,8 +140,8 @@ fun CyberdeckApp(vm: CyberdeckViewModel) {
                         .fillMaxWidth()
                         .background(CyberColors.BgSurface)
                         .border(0.5.dp, CyberColors.BorderDim)
-                        .padding(horizontal = 4.dp, vertical = 5.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                        .padding(horizontal = 3.dp, vertical = 5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     vm.availableTabs.forEach { tab ->
                         val selected = tab == activeTab
@@ -146,8 +149,9 @@ fun CyberdeckApp(vm: CyberdeckViewModel) {
                             DeckTab.DECK -> CyberColors.Cyan
                             DeckTab.KALI -> CyberColors.KaliGreen
                             DeckTab.FLIPPER -> CyberColors.FlipperOrange
+                            DeckTab.RFID -> CyberColors.Amber
                             DeckTab.BRIDGE -> CyberColors.Violet
-                            DeckTab.APPS -> CyberColors.Amber
+                            DeckTab.APPS -> CyberColors.Cyan
                             DeckTab.OS -> CyberColors.Crimson
                         }
                         Column(
@@ -169,7 +173,7 @@ fun CyberdeckApp(vm: CyberdeckViewModel) {
                                 color = if (selected) tabAccent else CyberColors.TextSecondary,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 9.sp,
+                                fontSize = 8.sp,
                                 maxLines = 1
                             )
                         }

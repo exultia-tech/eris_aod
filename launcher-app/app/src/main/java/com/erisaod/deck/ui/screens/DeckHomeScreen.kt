@@ -35,6 +35,7 @@ import com.erisaod.deck.model.FlipperState
 import com.erisaod.deck.model.FlipperTransportMode
 import com.erisaod.deck.model.NetHunterState
 import com.erisaod.deck.model.TelemetryState
+import com.erisaod.deck.rfid.UhppoteState
 import com.erisaod.deck.ui.CyberdeckViewModel
 import com.erisaod.deck.ui.theme.CyberButton
 import com.erisaod.deck.ui.theme.CyberCard
@@ -48,6 +49,7 @@ fun DeckHomeScreen(
     telemetry: TelemetryState,
     netHunter: NetHunterState,
     flipper: FlipperState,
+    uhppote: UhppoteState,
     apps: List<AppEntry>
 ) {
     LazyColumn(
@@ -109,7 +111,7 @@ fun DeckHomeScreen(
                 // Hardware Bus Status Row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     StatusPill("SU:${if (telemetry.hasRoot) "OK" else "NO"}", telemetry.hasRoot, CyberColors.KaliGreen)
                     StatusPill("KALI", netHunter.chrootMounted, CyberColors.Cyan) { vm.selectTab(DeckTab.KALI) }
@@ -118,6 +120,11 @@ fun DeckHomeScreen(
                         flipper.mode != FlipperTransportMode.DISCONNECTED,
                         CyberColors.FlipperOrange
                     ) { vm.selectTab(DeckTab.FLIPPER) }
+                    StatusPill(
+                        "RFID",
+                        uhppote.controllers.isNotEmpty() || uhppote.simulatorMode || uhppote.uhp1RelayRunning,
+                        CyberColors.Amber
+                    ) { vm.selectTab(DeckTab.RFID) }
                     StatusPill("HID", telemetry.hasHidGadget, CyberColors.Amber)
                     StatusPill("IR", telemetry.hasOnboardIr, CyberColors.Violet) { vm.selectTab(DeckTab.BRIDGE) }
                 }
@@ -215,6 +222,24 @@ fun DeckHomeScreen(
                         accent = CyberColors.FlipperOrange,
                         modifier = Modifier.weight(1f)
                     ) { vm.selectTab(DeckTab.BRIDGE) }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    QuickTile(
+                        title = "ERIS_RFID",
+                        subtitle = when {
+                            uhppote.simulatorMode -> "SIM #${uhppote.selectedController?.controller ?: 405419896L}"
+                            uhppote.controllers.isNotEmpty() -> "${uhppote.controllers.size} UHPPOTE CTRL"
+                            else -> "UDP/60000 + NFC"
+                        },
+                        accent = CyberColors.Amber,
+                        modifier = Modifier.weight(1f)
+                    ) { vm.selectTab(DeckTab.RFID) }
+                    QuickTile(
+                        title = "UHP1 RELAY",
+                        subtitle = if (uhppote.uhp1RelayRunning) "VCP1 RELAY UP" else "Flipper UDP Bridge",
+                        accent = CyberColors.Cyan,
+                        modifier = Modifier.weight(1f)
+                    ) { vm.selectTab(DeckTab.RFID) }
                 }
             }
         }

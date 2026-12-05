@@ -4,8 +4,8 @@
 #   1. dist/ERIS_AOD-Launcher-REV1.apk   (Version 1: Homescreen Launcher Edition)
 #   2. dist/ERIS_AOD-OS-Shell-REV1.apk    (Version 2: Privileged Full OS Shell APK)
 #   3. dist/ERIS_AOD-OS-REV1.zip          (Version 2: Complete Magisk OS-Conversion Package)
-# Runs all JVM unit tests (FlipperProtoCodecTest, HidMacroEngineTest, FlipperIrBlasterTest)
-# and Python unit tests (test_flipperctl.py).
+# Runs all JVM unit tests (FlipperProtoCodecTest, HidMacroEngineTest, FlipperIrBlasterTest, UhppoteProtocolTest)
+# and Python unit/syntax tests (test_flipperctl.py, uhppote_bridge.py).
 set -euo pipefail
 
 export JAVA_HOME="$HOME/toolchains/jdk17"
@@ -39,8 +39,9 @@ cp -f "$BUILD_DIR/app/build/outputs/apk/launcher/release/app-launcher-release.ap
 cp -f "$BUILD_DIR/app/build/outputs/apk/cyberdeckOs/release/app-cyberdeckOs-release.apk" \
       "$DIST/ERIS_AOD-OS-Shell-REV1.apk"
 
-echo "[3/4] Running Python Flipper bridge CLI unit tests..."
-python3 "$PROJ/flipper-bridge/test_flipperctl.py"
+echo "[3/4] Running Python Flipper & ERIS_RFID bridge tests..."
+python3 -W error "$PROJ/flipper-bridge/test_flipperctl.py"
+python3 -m py_compile "$PROJ/flipper-bridge/uhppote_bridge.py"
 
 echo "[4/4] Packaging Version 2 Full OS Replacement Magisk ZIP..."
 STAGE="$HOME/builds/ERIS_AOD/magisk-os-stage"
@@ -52,6 +53,7 @@ cp -f "$DIST/ERIS_AOD-OS-Shell-REV1.apk" \
 cp -f "$DIST/ERIS_AOD-OS-Shell-REV1.apk" \
       "$PROJ/os-edition/device-overlay/prebuilt/ErisAodOS/ErisAodOS.apk"
 cp -f "$PROJ/flipper-bridge/flipperctl.py" "$STAGE/system/bin/flipperctl.py"
+cp -f "$PROJ/flipper-bridge/uhppote_bridge.py" "$STAGE/system/bin/uhppote_bridge.py"
 
 # Enforce Unix LF line endings on all shell, prop, rc, xml, py, and kl files
 find "$STAGE" -type f \( -name "*.sh" -o -name "*.prop" -o -name "*.rc" -o -name "*.kl*" -o -name "*.xml" -o -name "*.py" \) -exec sed -i 's/\r$//' {} +
