@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 flipperctl.py — Shared Kali NetHunter <-> Flipper Zero CLI & Bridge Client.
 

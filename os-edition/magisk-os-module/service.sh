@@ -1,4 +1,7 @@
 #!/system/bin/sh
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Late-start service for Unihertz Titan Slim Cyberdeck OS (Gargoyle LineageOS 20 + NetHunter + Flipper)
 MODDIR=${0%/*}
 if [ -d /mnt/nethunter/logs ]; then

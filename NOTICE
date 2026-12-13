@@ -1,0 +1,52 @@
+ERIS_AOD // REV 1 — Unihertz Titan Slim Cyberdeck Platform
+Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+https://github.com/exultia-tech/eris_aod
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program in the LICENSE file.  If not, see
+<https://www.gnu.org/licenses/>.
+
+========================================================================
+ATTRIBUTION & THIRD-PARTY NOTICES
+========================================================================
+
+Original Author & Copyright Holder:
+  William Strika / Exultia Technologies, PBC.
+  GitHub: https://github.com/exultia-tech/eris_aod
+
+Third-Party & Upstream Components Referenced or Integrated:
+
+1. ERIS_RFID / uhppoted-flipper (`uhppoted.fap`, `uhppote_bridge.py`,
+   UHPPOTE protocol port)
+   - Source: https://github.com/exultia-tech/eris_rfid
+   - Upstream UHPPOTE protocol specification: https://github.com/uhppoted
+   - Bundled Flipper Zero `.fap` binary is compiled against the Flipper
+     Zero Firmware SDK (GNU GPLv3, https://github.com/flipperdevices/flipperzero-firmware).
+
+2. Flipper Zero Protobuf RPC Protocol & BLE GATT Serial Service
+   - Flipper Devices Inc. — https://github.com/flipperdevices/flipperzero-protobuf
+   - Licensed under GNU GPLv3.
+
+3. Gargoyle LineageOS 20 / Unihertz Titan Slim Hardware Fixes
+   - Hardware initialization properties (`rumplestilzken_firstboot.sh`,
+     `rumplestilzken_firstboot.rc`) and keylayout mappings (`aw9523-key.kl`,
+     `mtk-kpd.kl`) incorporate community Titan Slim LineageOS 20 / Gargoyle
+     fixes (`device_unihertz_gargoyle` / `rumplestilzken`).
+
+4. Kali NetHunter
+   - Offensive Security — https://www.kali.org/get-kali/#kali-mobile
+   - Integration commands invoke user-installed Kali NetHunter chroot,
+     KeX VNC, and bluebinder tooling.
+
+5. AndroidX, Jetpack Compose, Material 3, and Kotlin Coroutines
+   - Google LLC & JetBrains s.r.o. — Licensed under the Apache License 2.0.

@@ -1,3 +1,6 @@
+# ERIS_AOD -- Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Version 1 Deployment: Install Homescreen Launcher Edition onto Unihertz Titan Slim (LineageOS 20)
 param(
     [string]$AdbPath = "Z:\Antigravity\dev\platform-tools\adb.exe"

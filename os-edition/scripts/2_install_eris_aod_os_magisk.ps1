@@ -1,4 +1,7 @@
-﻿# Version 2 Deployment (Path A — Magisk OS Conversion):
+# ERIS_AOD -- Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Version 2 Deployment (Path A -- Magisk OS Conversion):
 # Converts an existing Gargoyle LineageOS 20 Unihertz Titan Slim into Full Cyberdeck OS!
 # Replaces Trebuchet with privileged ErisAodOS Shell, installs fixed keylayouts,
 # ConfigFS USB HID, Gargoyle LTE/IMS/BT fixes, flipperctl, and optionally provisions Kali NetHunter!

@@ -1,4 +1,7 @@
-﻿# Version 2 Deployment (Path B — Standalone Flashable Super Image):
+# ERIS_AOD -- Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Version 2 Deployment (Path B -- Standalone Flashable Super Image):
 # Flashes `dist\ERIS_AOD-super-REV1.img` (built by `os-edition/system-image-builder/build_eris_aod_super.sh`)
 # plus disabled vbmeta & Magisk-patched boot.img directly to the Unihertz Titan Slim via fastboot!
 param(

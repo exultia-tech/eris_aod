@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Master Reproducible Build Script for Unihertz Titan Slim Cyberdeck (Both Editions)
 # Builds:
 #   1. dist/ERIS_AOD-Launcher-REV1.apk   (Version 1: Homescreen Launcher Edition)

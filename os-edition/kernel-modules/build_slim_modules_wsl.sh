@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Build Kali NetHunter + Flipper Zero USB Serial (.ko) Loadable Kernel Modules for Unihertz Titan Slim
 # Target: Unihertz Titan Slim (`titan_slim_20220812` / MT6771)
 # Kernel: Linux 4.14.186-gd5b54dace-dirty (Android Clang 11.0.1 r383902 + aarch64-linux-android-4.9)

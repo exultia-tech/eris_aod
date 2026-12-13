@@ -1,3 +1,11 @@
+/*
+ * ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+ * Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * See LICENSE and NOTICE in the project root for full terms.
+ */
+
 package com.erisaod.deck.flipper
 
 import org.junit.Assert.assertArrayEquals

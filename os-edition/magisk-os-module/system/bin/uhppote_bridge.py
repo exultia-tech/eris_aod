@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 uhppoted-flipper: Host USB-C Dual-CDC (or Serial) <-> LAN UDP/60000 Bridge
 + Built-in UHPPOTE UT0311-L0x Virtual Controller Simulator (--simulator).

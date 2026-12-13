@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Offline Full OS Replacement Builder for Unihertz Titan Slim (Gargoyle LineageOS 20)
 #
 # Injects ErisAodOS directly into `gargoyle_slim_bgN.img` (removing Trebuchet,

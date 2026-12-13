@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Kali NetHunter Chroot Provisioning for Unihertz Titan Slim (768x1280 Portrait @ 320 DPI)
 # Configures:
 #   1. Portrait 384x640 i3wm KeX VNC desktop (exact 2x crisp integer scaling on 768x1280 LCD!)

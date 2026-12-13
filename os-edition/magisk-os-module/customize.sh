@@ -1,3 +1,6 @@
+# ERIS_AOD — Unihertz Titan Slim Cyberdeck Platform
+# Copyright (C) 2026 William Strika / Exultia Technologies, PBC.
+# SPDX-License-Identifier: GPL-3.0-or-later
 ui_print "========================================================"
 ui_print "  ERIS_AOD // REV 1 — Unihertz Titan Slim Full OS"
 ui_print "========================================================"

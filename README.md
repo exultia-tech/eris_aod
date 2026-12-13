@@ -1,5 +1,7 @@
 # ERIS_AOD // REV 1 — Unihertz Titan Slim (Kali NetHunter + Flipper Zero + ERIS_RFID)
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 **ERIS_AOD** (*Electronic Recon & Intrusion System - Apple of Discord*) is a dual-edition cyberdeck platform engineered for the **Unihertz Titan Slim** (`titan_slim_20220812` / `gargoyle_slim`) running **Gargoyle LineageOS 20 (Android 13)**:
 
 - **Hardware Target:** MediaTek MT6771 (`arm64-v8a`), `4.14.186-gd5b54dace-dirty` kernel, `768×1280` LCD @ `320 DPI` (`384×640 dp`), physical QWERTY (`aw9523-key.kl` / `mtk-kpd.kl`), capacitive keyboard scroll, `Fn` (`PROG_RED`) + Red Side Key (`PROG_GREEN`), USB-C OTG, **13.56 MHz NFC**, and built-in **IR Blaster**.
@@ -83,3 +85,18 @@ wsl -d Ubuntu-24.04 -u root -- bash /mnt/z/Antigravity/scratch/ERIS_AOD/os-editi
 ```powershell
 powershell -ExecutionPolicy Bypass -File Z:\Antigravity\scratch\ERIS_AOD\os-edition\scripts\3_flash_eris_aod_super.ps1
 ```
+
+---
+
+## Author & Attribution
+
+Created by **William Strika / Exultia Technologies, PBC.**  
+Repository: <https://github.com/exultia-tech/eris_aod>
+
+See [`NOTICE`](NOTICE) for full attribution details and third-party upstream acknowledgments.
+
+## License
+
+Copyright (C) 2026 **William Strika / Exultia Technologies, PBC.**
+
+This project is open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)**. You may use, study, share, and modify this software under the terms of the GPLv3 — derivative works must remain licensed under the GNU GPLv3 and retain all copyright and attribution notices. See [`LICENSE`](LICENSE) for the full license text.
