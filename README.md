@@ -1,6 +1,6 @@
 # ERIS_AOD // REV 1 — Unihertz Titan Slim (Kali NetHunter + Flipper Zero + ERIS_RFID)
 
-**ERIS_AOD** (*Apple of Discord / Area of Denial / Always-On Display*) is a dual-edition cyberdeck platform engineered for the **Unihertz Titan Slim** (`titan_slim_20220812` / `gargoyle_slim`) running **Gargoyle LineageOS 20 (Android 13)**:
+**ERIS_AOD** (*Electronic Recon & Intrusion System - Apple of Discord*) is a dual-edition cyberdeck platform engineered for the **Unihertz Titan Slim** (`titan_slim_20220812` / `gargoyle_slim`) running **Gargoyle LineageOS 20 (Android 13)**:
 
 - **Hardware Target:** MediaTek MT6771 (`arm64-v8a`), `4.14.186-gd5b54dace-dirty` kernel, `768×1280` LCD @ `320 DPI` (`384×640 dp`), physical QWERTY (`aw9523-key.kl` / `mtk-kpd.kl`), capacitive keyboard scroll, `Fn` (`PROG_RED`) + Red Side Key (`PROG_GREEN`), USB-C OTG, **13.56 MHz NFC**, and built-in **IR Blaster**.
 - **Pixel-Exact Flipper OLED Mirror:** Flipper Zero's `128×64` OLED streams onto the Titan Slim's `768px`-wide screen at **exact 6× integer scaling (`768 / 128 = 6.0`)**.
